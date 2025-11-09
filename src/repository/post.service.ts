@@ -68,7 +68,7 @@ export const updateLikesOnPost = (id: string, userlikes: string[], likes: number
     likes,
     userlikes,
   };
-  return updateDoc(docRef, updates);
+  return updateDoc(docRef, updates as any);
 };
 
 // --- Оновити username та photoURL на всіх постах користувача ---
@@ -93,7 +93,7 @@ export const updateUserInfoOnPosts = async (profileInfo: ProfileInfo): Promise<v
 
     for (const document of querySnapshot.docs) {
       const docRef = doc(db, COLLECTION_NAME, document.id);
-      await updateDoc(docRef, updates);
+      await updateDoc(docRef, updates as any);
     }
   } catch (error) {
     console.error("Error updating user info on posts:", error);
