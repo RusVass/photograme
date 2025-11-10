@@ -1,0 +1,136 @@
+---
+alwaysApply: true
+---
+
+## Snapgram — Project Overview
+
+Snapgram is a modern, mobile-first social photo-sharing web application built with React + TypeScript and Vite. It provides core social features like user authentication, posting photos, liking and commenting, stories, direct messages, and profile management. The app uses Firebase (Auth, Firestore, Storage) for secure, scalable backend services and Vercel for fast, reliable hosting.
+
+### Goals
+- Deliver a fast, intuitive Instagram-like experience.
+- Keep the codebase clean, typed, and maintainable.
+- Favor reusable UI primitives and composable components.
+- Ship with sensible defaults for accessibility, performance, and DX.
+
+## Key Features
+- **Authentication**: Email/password signup & login via Firebase Auth, protected routes, session persistence.
+- **Feed & Posts**: Create posts with images, view a feed, like, and comment.
+- **Stories**: Ephemeral story-style components on the home page.
+- **Direct Messages**: Basic 1:1 direct messaging view.
+- **Profiles**: Public profile, edit profile, and “My Photos”.
+- **Notifications**: Placeholder route for notifications.
+- **Responsive Layout**: Sidebar + content layout optimized for mobile-first and scales up.
+
+## Tech Stack
+- **Frontend**: React 18, TypeScript, Vite
+- **Styling**: Tailwind CSS
+- **UI**: Reusable headless-style components under `src/components/ui`
+- **State/Context**: React Context for Auth (`userAuthContext`)
+- **Backend**: Firebase (Auth, Firestore, Storage)
+- **Build/Tooling**: Vite, PostCSS, ESLint/TypeScript
+- **Hosting**: Vercel (see `vercel.json`)
+
+## Project Structure
+- `app/` — Global styles (`globals.css`) for frameworks that consume `/app` pattern (kept minimal).
+- `public/` — Static assets served directly (e.g., `vite.svg`).
+- `src/`
+  - `assets/` — Icons and images used in UI and mock data.
+  - `components/`
+    - `layout/` — App shell, sidebar layout, shared chrome.
+    - `postCard/`, `stories/`, `userList/`, `fileUploader/` — Feature components.
+    - `protectedRoutes/` — Guards for authenticated-only pages.
+    - `ui/` — Reusable UI primitives (`button`, `card`, `input`, `label`, `textarea`, `icons`).
+  - `context/`
+    - `userAuthContext.tsx` — Auth provider wrapping Firebase Auth, exposing user/session.
+  - `firebaseConfig.ts` — Firebase app initialization (Auth, Firestore, Storage).
+  - `lib/utils.ts` — Utility helpers (e.g., classnames).
+  - `pages/` — Route-aligned pages:
+    - `home/`, `post/`, `profile/`, `myphotos/`, `direct/`, `notifications/`, `settings/`
+    - Auth flows: `login/`, `signup/`
+    - Error handling: `error/`
+  - `repository/` — Data layer for Firestore access:
+    - `post.service.ts`, `user.service.ts`
+  - `routes.tsx` — App routes configuration (uses protected routes).
+  - `main.tsx`, `App.tsx` — App bootstrap and root.
+- Root config files: `tailwind.config.js`, `firebase.json`, `firestore.rules`, `firestore.indexes.json`, `vercel.json`, `vite.config.ts`, `tsconfig*.json`.
+
+## Routing
+- The app uses a routes file (`src/routes.tsx`) to register pages.
+- Protected areas are wrapped by `components/protectedRoutes`.
+- Layouts are composed via `components/layout`.
+
+## Data & Services
+- **Users**: Managed via Firebase Auth and stored in Firestore for profile metadata.
+- **Posts**: Stored in Firestore; images uploaded to Firebase Storage via `fileUploader`.
+- **Interactions**: Likes and comments persisted in Firestore collections/subcollections.
+- **Messaging**: Basic direct messages modeled as conversations/messages in Firestore.
+- Repositories under `src/repository` encapsulate Firestore logic for testability and reuse.
+
+## Environment & Configuration
+- Environment variables are required for Firebase:
+  - `VITE_FIREBASE_API_KEY`
+  - `VITE_FIREBASE_AUTH_DOMAIN`
+  - `VITE_FIREBASE_PROJECT_ID`
+  - `VITE_FIREBASE_STORAGE_BUCKET`
+  - `VITE_FIREBASE_MESSAGING_SENDER_ID`
+  - `VITE_FIREBASE_APP_ID`
+- Create a local `.env` file (not committed) with the above `VITE_` prefixed keys for Vite.
+- Review `firebase.json`, `firestore.rules`, and `firestore.indexes.json` before deployment.
+
+## Scripts
+- `npm install` — Install dependencies
+- `npm run dev` — Start Vite dev server
+- `npm run build` — Production build
+- `npm run preview` — Preview production build locally
+
+## Styling & UI
+- Tailwind CSS is configured in `tailwind.config.js` and `postcss.config.js`.
+- Reusable UI components live under `src/components/ui`.
+- Keep the design system consistent by extending primitives rather than ad-hoc styling.
+
+## Accessibility
+- Use semantic HTML in pages and components.
+- Ensure focus states and keyboard navigation work in all interactive elements.
+- Provide alt text for images and aria-labels for icon-only buttons.
+
+## Performance
+- Vite-powered dev/build for fast HMR and production bundling.
+- Prefer client-side pagination/lazy-loading for heavy lists (e.g., feed).
+- Defer non-critical Firebase reads where feasible and cache query results in memory.
+
+## Deployment
+- Recommended: Vercel. Configure environment variables in the Vercel dashboard.
+- Ensure Firebase production project is correctly referenced in `.env` for builds.
+- Validate Firestore security rules (`firestore.rules`) before a production deploy.
+
+## Security & Rules
+- Firestore rules should enforce:
+  - Only owners can modify/delete their posts, profiles, and messages.
+  - Reads may be public for public content; restrict private data accordingly.
+  - Validate data schema and size constraints at write time.
+- Use server-side timestamps and avoid trusting client timestamps where possible.
+
+## Testing & QA
+- Manual smoke tests:
+  - Auth flows: signup, login, logout, protected pages.
+  - CRUD: create post, like, comment, delete own post.
+  - Messaging: send/receive messages.
+  - Profile: edit profile, view public profile, my photos.
+  - Responsive: mobile, tablet, desktop breakpoints.
+- Add unit tests to repository and utility layers as the app evolves.
+
+## Contribution Guidelines
+- Use TypeScript with explicit types for public APIs and component props.
+- Prefer composition over inheritance; keep components small and focused.
+- Keep repository modules pure and side-effect-free (except Firestore calls).
+- Run the linter and build before committing; avoid introducing any TS errors.
+- Write meaningful commit messages and PR descriptions.
+
+## Roadmap Ideas
+- Story editor with timers and multi-upload.
+- Real-time presence and typing indicators in Direct.
+- Push notifications and richer notifications center.
+- Media optimization pipeline (thumbnails, responsive images).
+- Theming (dark mode) and improved accessibility testing.
+
+— End of project description —\n
