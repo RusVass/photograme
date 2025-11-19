@@ -83,6 +83,9 @@ VITE_FIREBASE_APP_ID=...
 - `npm run build` — Production build
 - `npm run lint` — Run ESLint
 - `npm run typecheck` — Type check without emitting files
+- `npm test` — Run tests with Jest
+- `npm run test:watch` — Run tests in watch mode
+- `npm run test:coverage` — Run tests with coverage report
 - `npm run preview` — Preview production build locally
 
 ## Getting Started (Local Dev)
@@ -138,13 +141,24 @@ VITE_FIREBASE_APP_ID=...
 - Use server-side timestamps and avoid trusting client timestamps where possible.
 
 ## Testing & QA
-- Manual smoke tests:
-  - Auth flows: signup, login, logout, protected pages.
-  - CRUD: create post, like, comment, delete own post.
-  - Messaging: send/receive messages.
-  - Profile: edit profile, view public profile, my photos.
-  - Responsive: mobile, tablet, desktop breakpoints.
-- Add unit tests to repository and utility layers as the app evolves.
+
+### Automated Tests
+Проект використовує Jest та React Testing Library для unit та component тестів.
+
+- **Запуск тестів**: `npm test`
+- **Watch mode**: `npm run test:watch`
+- **Coverage**: `npm run test:coverage`
+
+Тести знаходяться в:
+- `src/**/__tests__/**/*.test.{ts,tsx}`
+- `src/**/*.{test,spec}.{ts,tsx}`
+
+### Manual Testing
+- Auth flows: signup, login, logout, protected pages.
+- CRUD: create post, like, comment, delete own post.
+- Messaging: send/receive messages.
+- Profile: edit profile, view public profile, my photos.
+- Responsive: mobile, tablet, desktop breakpoints.
 
 ## Contribution Guidelines
 - Use TypeScript with explicit types for public APIs and component props.
