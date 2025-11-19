@@ -81,6 +81,8 @@ VITE_FIREBASE_APP_ID=...
 - `npm install` — Install dependencies
 - `npm run dev` — Start Vite dev server
 - `npm run build` — Production build
+- `npm run lint` — Run ESLint
+- `npm run typecheck` — Type check without emitting files
 - `npm run preview` — Preview production build locally
 
 ## Getting Started (Local Dev)
@@ -105,10 +107,28 @@ VITE_FIREBASE_APP_ID=...
 - Prefer client-side pagination/lazy-loading for heavy lists (e.g., feed).
 - Defer non-critical Firebase reads where feasible and cache query results in memory.
 
+## CI/CD
+
+Проект налаштований з GitHub Actions для автоматизації CI/CD процесів.
+
+### Workflows
+
+- **`ci.yml`** — Основний CI/CD pipeline з автоматичним деплоєм на Vercel
+- **`pr-checks.yml`** — Перевірки якості коду для Pull Requests
+- **`test.yml`** — Workflow для тестів (готовий до використання)
+- **`ci-simple.yml`** — Спрощений варіант без деплою (для Vercel GitHub Integration)
+
+### Налаштування
+
+1. Додайте Firebase secrets в GitHub Settings → Secrets and variables → Actions
+2. Для автоматичного деплою додайте `VERCEL_TOKEN` secret
+3. Детальна документація в `.github/workflows/README.md`
+
 ## Deployment
 - Recommended: Vercel. Configure environment variables in the Vercel dashboard.
 - Ensure Firebase production project is correctly referenced in `.env` for builds.
 - Validate Firestore security rules (`firestore.rules`) before a production deploy.
+- CI/CD pipeline автоматично деплоїть на Vercel при push до `main` branch.
 
 ## Security & Rules
 - Firestore rules should enforce:
