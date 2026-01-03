@@ -40,6 +40,10 @@ const logOut = () => {
 
 const googleSignIn = () => {
   const googleAuthProvider = new GoogleAuthProvider();
+  // Додаткові налаштування для Google Auth
+  googleAuthProvider.setCustomParameters({
+    prompt: 'select_account'
+  });
   return signInWithPopup(auth, googleAuthProvider);
 };
 
@@ -53,6 +57,7 @@ const updateProfileInfo = (profileInfo: ProfileInfo) => {
 
 export const userAuthContext = createContext<AuthContextData>({
   user: null,
+  loading: true,
   logIn,
   signUp,
   logOut,
