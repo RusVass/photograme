@@ -18,6 +18,7 @@ interface IUserAuthProviderProps {
 
 type AuthContextData = {
   user: User | null;
+  loading: boolean;
   logIn: typeof logIn;
   signUp: typeof signUp;
   logOut: typeof logOut;
@@ -61,6 +62,7 @@ export const userAuthContext = createContext<AuthContextData>({
 
 export const UserAuthProvider: React.FunctionComponent<IUserAuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
   // useEffect(() => {
   //   const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -81,14 +83,16 @@ export const UserAuthProvider: React.FunctionComponent<IUserAuthProviderProps> =
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       console.log("Auth state changed. Current user:", currentUser);
       setUser(currentUser); // зберігає користувача або null
+      setLoading(false); // встановлюємо loading на false після отримання користувача
     });
 
     // 🔹 Очистка при розмонтуванні компонента
-    return () => unsubscribe();
+    return unsubscribe;
   }, []); // ✅ порожній масив, щоб виконати лише один раз при монтуванні
 
   const value: AuthContextData = {
     user,
+    loading,
     logIn,
     signUp,
     logOut,

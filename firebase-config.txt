@@ -1,0 +1,9 @@
+# Firebase Configuration for photograme
+# Скопіюйте цей вміст у файл .env у корені проекту
+
+VITE_APIKEY=AIzaSyBE7gojufUBnZrHGoAklz0qmueYTzjMEj0
+VITE_AUTHDOMAIN=photograme-acb7e.firebaseapp.com
+VITE_PROJECTID=photograme-acb7e
+VITE_STORAGEBUCKET=photograme-acb7e.firebasestorage.app
+VITE_MESSAGESENDERID=1091264689863
+VITE_APPID=1:1091264689863:web:f00edf83174b31f86170e2

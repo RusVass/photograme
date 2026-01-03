@@ -31,25 +31,37 @@ const Login: React.FunctionComponent<ILoginProps> = () => {
   const navigate = useNavigate();
   const [userLogInInfo, setuserLogInInfo] =
     React.useState<UserLogIn>(initialValue);
+  const [error, setError] = React.useState<string>("");
+  const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
   const handleGoogleSignIn = async (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
+    setError("");
+    setIsLoading(true);
     try {
       await googleSignIn();
       navigate("/");
-    } catch (error) {
+    } catch (error: any) {
       console.log("Error : ", error);
+      setError(error.message || "Помилка входу через Google");
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  const handleSubmit = async (e: React.MouseEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError("");
+    setIsLoading(true);
     try {
       console.log("The user info is : ", userLogInInfo);
       await logIn(userLogInInfo.email, userLogInInfo.password);
       navigate("/");
-    } catch (error) {
+    } catch (error: any) {
       console.log("Error : ", error);
+      setError(error.message || "Невірний email або пароль");
+    } finally {
+      setIsLoading(false);
     }
   };
   return (
@@ -136,8 +148,13 @@ const Login: React.FunctionComponent<ILoginProps> = () => {
                   </div>
                 </CardContent>
                 <CardFooter className="flex flex-col">
-                  <Button className="w-full" type="submit">
-                    Login
+                  {error && (
+                    <div className="w-full mb-4 p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md">
+                      {error}
+                    </div>
+                  )}
+                  <Button className="w-full" type="submit" disabled={isLoading}>
+                    {isLoading ? "Вхід..." : "Login"}
                   </Button>
                   <p className="mt-3 text-sm text-center">
                     Don't have an account ? <Link to="/signup">Sign up</Link>
